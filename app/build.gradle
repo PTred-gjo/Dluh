@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'cz.ptred.dluh'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'cz.ptred.dluh'
+        minSdk 26
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    // Jeden pevný klíč => každá nová verze jde nainstalovat přes starou (data zůstanou).
+    signingConfigs {
+        shared {
+            storeFile file('dluh.keystore')
+            storePassword 'dluhdluh'
+            keyAlias 'dluh'
+            keyPassword 'dluhdluh'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.shared
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

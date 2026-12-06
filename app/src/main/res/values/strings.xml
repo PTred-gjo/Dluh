@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dluh</string>
+    <string name="widget_desc">Velké červené číslo tvého dluhu</string>
+    <string name="widget_sample">−0 Kč</string>
+    <string name="channel_name">Trvalá připomínka dluhu</string>
+    <string name="channel_desc">Notifikace, která se po smazání hned vrátí</string>
+
+    <string name="value_title">Dluh</string>
+    <string name="value_hint">Zadej částku</string>
+    <string name="save">Uložit</string>
+
+    <string name="quick_title">Rychlá úprava o částku</string>
+    <string name="delta_hint">Částka</string>
+    <string name="pay">− Splatit</string>
+    <string name="add">+ Přidat</string>
+
+    <string name="settings_title">Nastavení</string>
+    <string name="set_label">Popisek (např. Dluh)</string>
+    <string name="set_currency">Měna (např. Kč, prázdné = bez měny)</string>
+    <string name="set_color">Barva čísla (hex, např. #E53935)</string>
+    <string name="sw_notif">Trvalá notifikace</string>
+    <string name="sw_wlabel">Popisek ve widgetu</string>
+    <string name="sw_wbg">Tmavé pozadí widgetu</string>
+    <string name="save_settings">Uložit nastavení</string>
+    <string name="pin_widget">Přidat widget na plochu</string>
+    <string name="battery">Vypnout optimalizaci baterie</string>
+    <string name="notif_settings">Nastavení notifikací</string>
+    <string name="tip">Tip: aby notifikace přežila vše, vypni pro Dluh optimalizaci baterie. Widget jde roztáhnout na libovolnou velikost (dlouhý stisk → táhnout za okraje).</string>
+
+    <string name="saved">Uloženo</string>
+    <string name="err_number">Neplatné číslo</string>
+    <string name="err_color">Neplatná barva – použij např. #E53935</string>
+    <string name="pin_manual">Dlouze podrž plochu → Widgety → Dluh</string>
+    <string name="battery_ok">Optimalizace baterie už je vypnutá</string>
+</resources>
