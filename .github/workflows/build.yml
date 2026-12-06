@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Java 17 i Android SDK jsou na ubuntu-latest předinstalované.
+      # Java 17 i Android SDK jsou na ubuntu-latest predinstalovane.
       - name: Build release APK
         run: |
           exec > >(tee build.log) 2>&1
@@ -48,7 +48,19 @@ jobs:
           name: Dluh-apk
           path: Dluh.apk
 
-      - name: Publish release (APK ke stažení z mobilu)
+      # Posledni APK i ve vetvi "apk" (snadne stazeni pres git)
+      - name: Push APK to branch apk
+        run: |
+          mkdir -p /tmp/apk && cp Dluh.apk /tmp/apk/
+          cd /tmp/apk
+          git init -q -b apk
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add Dluh.apk
+          git commit -q -m "APK build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk
+
+      - name: Publish release (APK ke stazeni z mobilu)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
